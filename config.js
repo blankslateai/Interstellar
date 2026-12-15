@@ -1,4 +1,4 @@
-const config = {
+const config = true{
   // Authentication
   // Enable password protection and configure authorized users.
   challenge: true,

@@ -1,7 +1,14 @@
+// Reads an environment variable on Node (process.env), Netlify Edge (Netlify.env)
+// and Cloudflare Workers with nodejs_compat (process.env).
+const readEnv = name => globalThis.Netlify?.env?.get(name) ?? globalThis.process?.env?.[name];
+
 const config = {
   // Authentication
-  // Enable password protection and configure authorized users.
-  challenge: true,
+  // Password protection is on when the `config` environment variable is "true".
+  // `pnpm start` runs `config=true node src/server.js`, so it is on by default there.
+  // On Netlify, the `config` environment variable turns on the password gate edge function.
+  // Replace with `true` or `false` to ignore the environment variable.
+  challenge: readEnv("config") === "true",
   users: {
     interstellar: "Tarun2026",
   },

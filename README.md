@@ -71,8 +71,10 @@ Once deployment is complete, Netlify will provide a public URL for your Interste
 
 ### Password Protection
 
-1. Go to the `config.js` file and set `challenge` to **true**. Then, set the environment variable as follows:
-2. For PNPM: Run either `config=true pnpm start` or `$env:config=true; pnpm start`, depending on your server.
+Password protection is controlled by the `config` environment variable. `config.js` turns `challenge` on when it is `true`, and checks logins against `users`.
+
+1. For PNPM: `pnpm start` already runs `config=true node src/server.js` (the `.npmrc` shell emulator makes this work on Windows too).
+2. On Netlify: set the `config` environment variable to `true`. The `password-gate` edge function then asks for a login from `users` in `config.js` on every page.
 3. For Bun: Run either `config=true bun start` or `$env:config=true; bun start` if you prefer Bun.
 4. For NPM: Run either `config=true npm start` or `$env:config=true; npm start` if you prefer NPM.
 

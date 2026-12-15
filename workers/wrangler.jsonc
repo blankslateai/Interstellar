@@ -4,6 +4,8 @@
   "main": "../src/server.js",
   "compatibility_flags": ["nodejs_compat"],
   "compatibility_date": "2026-09-27",
+  // Turns on password protection from config.js (same as `config=true pnpm start`).
+  "vars": { "config": "true" },
 
   "assets": {
     "directory": "../dist",

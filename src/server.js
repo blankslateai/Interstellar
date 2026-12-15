@@ -116,7 +116,7 @@ async function startNodeServer() {
   const filteringState = await setupFiltering({ wisp, filtering: config.filtering });
   const blockVerdict = createBlockVerdict({ blocklist: blockedSiteMatchers, policy: filteringState.policy });
 
-  if (NETLIFY) console.log(chalk.yellow("Netlify preview: static files only (plus the /gh-games proxy, which Netlify does with _redirects). No Wisp, password protection or Masqr, as on a static host."));
+  if (NETLIFY) console.log(chalk.yellow("Netlify preview: static files only (plus the /gh-games proxy, which Netlify does with _redirects). No Wisp or Masqr, as on a static host. On Netlify, password protection comes from the password-gate edge function (`netlify dev` runs it locally)."));
 
   if (!NETLIFY && config.challenge !== false) {
     console.log(chalk.green("🔒 Password protection is enabled."));

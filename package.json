@@ -7,7 +7,7 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "start": "node src/server.js",
+    "start": "config=true node src/server.js",
     "build": "node src/build.js",
     "build:netlify": "node src/build.js --netlify",
     "build:workers": "node src/build.js && pnpm exec wrangler deploy -c workers/wrangler.jsonc --dry-run --outdir .workers-out",

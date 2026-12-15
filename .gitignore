@@ -24,3 +24,6 @@ analysis/
 *.env
 .workers-out/
 .wrangler/
+
+# Local Netlify folder
+.netlify
